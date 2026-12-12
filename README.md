@@ -105,6 +105,9 @@ npm test
 ## Screenshots
 
 _Screenshots of the completed application will be added here._
+![landing_page](images/landing_page.png)
+![booking_cancel](images/booking_cancel.png)
+![manage_event](images/manage_event.png)
 
 ---
 

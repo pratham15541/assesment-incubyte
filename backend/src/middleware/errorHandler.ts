@@ -1,0 +1,37 @@
+import type { NextFunction, Request, Response } from 'express';
+import { Prisma } from '@prisma/client';
+import { AppError } from '../utils/errors.js';
+import { logger } from '../config/logger.js';
+
+/**
+ * Global Express error handling middleware.
+ */
+export function errorHandler(
+  err: unknown,
+  _req: Request,
+  res: Response,
+  _next: NextFunction
+) {
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
+      error: err.message,
+      ...(err.details ? { details: err.details } : {}),
+    });
+  }
+
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === 'P2002') {
+      return res.status(409).json({
+        error: 'A record with this unique value already exists',
+      });
+    }
+    if (err.code === 'P2025') {
+      return res.status(404).json({
+        error: 'Record not found',
+      });
+    }
+  }
+
+  logger.error({ err }, 'Unhandled error');
+  return res.status(500).json({ error: 'Internal server error' });
+}

@@ -106,7 +106,7 @@ _Screenshots of the completed application will be added here._
 ## My AI Usage
 
 ### AI Tools Used
-- **Antigravity (Gemini)**: Used directly inside the workspace for architecture planning, monorepo scaffolding, configuration, and initial test setup.
+- **Antigravity (Gemini)**: Used directly inside the workspace for initial setup.
 
 ### How AI Was Used
 1. **Project Architecture & Documentation**: Summarized the assessment requirements and tech stack into `AGENT.md` and `README.md` so development conventions and TDD rules are documented clearly.

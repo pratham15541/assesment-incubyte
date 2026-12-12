@@ -97,7 +97,8 @@ npm test
   - `tests/auth.test.ts` — 8 passed (register, login, refresh token rotation, logout revocation, `/api/auth/me`)
   - `tests/events.test.ts` — 7 passed (admin CRUD, duplicate `eventCode` rejection, search filters, `add-seats`)
   - `tests/bookings.test.ts` — 6 passed (atomic ticket booking, seat/past-event validation, owner-only pre-event cancellation)
-- **Frontend**: `tests/App.test.tsx` — 1 passed (1 test)
+- **Frontend** (`1 test file passed, 3 tests passed`):
+  - `tests/App.test.tsx` — 3 passed (unauthenticated redirect, event listing + sold-out state + booking modal total calculation, and `My Bookings` cancellation button visibility)
 
 ---
 
@@ -116,7 +117,8 @@ _Screenshots of the completed application will be added here._
 1. **Architecture & Tech Stack Decisions**: I specified the full-stack architecture (Express + TypeScript + Prisma + PostgreSQL in Docker, JWT access + refresh tokens, Zod, Pino, Swagger, React + Vite + Tailwind + TanStack Query + React Router) and used AI to scaffold the monorepo, `AGENT.md`, `docker-compose.yml`, and GitHub Actions CI.
 2. **Database & Authentication**: I directed the dual-token JWT strategy (short-lived access token + persisted, rotatable refresh token) and reviewed the generated Prisma `RefreshToken` schema, `bcrypt` hashing, and auth integration tests (`tests/auth.test.ts`).
 3. **Events, Bookings & Business Rules (TDD)**: Following Red-Green-Refactor, AI generated Supertest integration tests first and then implemented the Zod schemas, controllers, routes, and Prisma `$transaction` services for events and bookings. I audited the business rules (unique `eventCode`, whole-number ticket validation, past-event rejection, atomic seat decrement, and double-cancel protection) and requested additional edge-case tests and concurrency-safe cancellation updates.
-4. **Repository Hygiene & Verification**: I configured the global monorepo `.gitignore` and verified TypeScript compilation (`npm run build`) and all test suites (`npm test`) after each change.
+4. **Frontend UI/UX & Integration**: I directed the visual system (white/charcoal/emerald/violet palette, reduced-motion support, and interactive spotlight cards) and used AI to build the auto-refreshing JWT fetch client, `AppShell`, Events search/filter dashboard, booking modal, `My Bookings` cancellation flow, Admin event management console, and React Testing Library tests (`tests/App.test.tsx`).
+5. **Repository Hygiene & Verification**: I configured the global monorepo `.gitignore` and verified TypeScript compilation (`npm run build`) and all test suites (`npm test`) across both `backend/` and `frontend/`.
 
 ### Reflection on Workflow Impact
 Treating AI as a pair programmer under strict TDD and explicit business-rule audits kept development fast without sacrificing correctness. Writing failing integration tests before implementation caught routing and schema details early, and reviewing concurrency edge cases (like atomic seat decrements and double-cancel protection) ensured production-grade transactional behavior.

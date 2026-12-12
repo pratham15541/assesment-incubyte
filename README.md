@@ -92,7 +92,11 @@ npm test
 ```
 
 ### Current Test Status
-- **Backend**: `tests/health.test.ts` — 1 passed (1 test)
+- **Backend** (`4 test files passed, 22 tests passed`):
+  - `tests/health.test.ts` — 1 passed
+  - `tests/auth.test.ts` — 8 passed (register, login, refresh token rotation, logout revocation, `/api/auth/me`)
+  - `tests/events.test.ts` — 7 passed (admin CRUD, duplicate `eventCode` rejection, search filters, `add-seats`)
+  - `tests/bookings.test.ts` — 6 passed (atomic ticket booking, seat/past-event validation, owner-only pre-event cancellation)
 - **Frontend**: `tests/App.test.tsx` — 1 passed (1 test)
 
 ---
@@ -106,15 +110,15 @@ _Screenshots of the completed application will be added here._
 ## My AI Usage
 
 ### AI Tools Used
-- **Antigravity (Gemini)**: Used directly inside the workspace for initial setup.
+- **Antigravity (Gemini)**: Used inside the workspace for architecture scaffolding, TDD test/implementation generation, and code review.
 
-### How AI Was Used
-1. **Project Architecture & Documentation**: Summarized the assessment requirements and tech stack into `AGENT.md` and `README.md` so development conventions and TDD rules are documented clearly.
-2. **Infrastructure & Database Setup**: Generated `docker-compose.yml` for PostgreSQL 16, `.github/workflows/ci.yml` for automated CI builds and tests, and the initial Prisma schema (`User`, `Event`, `Booking`) with its first migration.
-3. **Backend & Frontend Scaffolding**: Created the Express + TypeScript + Pino + Swagger + Vitest/Supertest backend starter and scaffolded the React + Vite + Tailwind CSS + React Router + TanStack Query + React Testing Library frontend starter.
-4. **Repository Hygiene**: Consolidated `.gitignore` at the monorepo root and verified both backend and frontend build and test pipelines pass.
+### How I Used AI (and My Role)
+1. **Architecture & Tech Stack Decisions**: I specified the full-stack architecture (Express + TypeScript + Prisma + PostgreSQL in Docker, JWT access + refresh tokens, Zod, Pino, Swagger, React + Vite + Tailwind + TanStack Query + React Router) and used AI to scaffold the monorepo, `AGENT.md`, `docker-compose.yml`, and GitHub Actions CI.
+2. **Database & Authentication**: I directed the dual-token JWT strategy (short-lived access token + persisted, rotatable refresh token) and reviewed the generated Prisma `RefreshToken` schema, `bcrypt` hashing, and auth integration tests (`tests/auth.test.ts`).
+3. **Events, Bookings & Business Rules (TDD)**: Following Red-Green-Refactor, AI generated Supertest integration tests first and then implemented the Zod schemas, controllers, routes, and Prisma `$transaction` services for events and bookings. I audited the business rules (unique `eventCode`, whole-number ticket validation, past-event rejection, atomic seat decrement, and double-cancel protection) and requested additional edge-case tests and concurrency-safe cancellation updates.
+4. **Repository Hygiene & Verification**: I configured the global monorepo `.gitignore` and verified TypeScript compilation (`npm run build`) and all test suites (`npm test`) after each change.
 
 ### Reflection on Workflow Impact
-Using AI significantly accelerated the initial project setup—eliminating repetitive boilerplate across Docker, Prisma, Express middleware, Vite, Tailwind, and testing configs—while keeping everything aligned with strict TypeScript and TDD tooling from the first commit. Reviewing every generated config and running builds/tests immediately after each step ensured there were no hidden setup issues before starting feature implementation.
+Treating AI as a pair programmer under strict TDD and explicit business-rule audits kept development fast without sacrificing correctness. Writing failing integration tests before implementation caught routing and schema details early, and reviewing concurrency edge cases (like atomic seat decrements and double-cancel protection) ensured production-grade transactional behavior.
 
 Raw AI session logs are preserved unedited in the `prompts/` directory.

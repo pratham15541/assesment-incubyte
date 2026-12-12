@@ -109,6 +109,9 @@ _Screenshots of the completed application will be added here._
 ![booking_cancel](images/booking_cancel.png)
 ![manage_event](images/manage_event.png)
 
+<video src="./video/video.webm" width="600" controls></video>
+
+
 ---
 
 ## My AI Usage

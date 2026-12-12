@@ -109,7 +109,7 @@ _Screenshots of the completed application will be added here._
 ![booking_cancel](images/booking_cancel.png)
 ![manage_event](images/manage_event.png)
 
-<video src="./video/video.webm" width="600" controls></video>
+https://github.com/user-attachments/assets/72cdd325-c9e4-409e-9727-03d1229bc341
 
 
 ---
